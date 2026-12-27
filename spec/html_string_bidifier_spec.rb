@@ -207,6 +207,33 @@ describe 'Bidify' do
     end
   end
 
+  describe ':with_form_support' do
+    let(:input) { '<label>نام</label><input><textarea>سلام</textarea><button>+</button>' }
+
+    it 'leaves form controls unchanged by default' do
+      expect(Bidify::HtmlStringBidifier.new.apply(input)).to eq input
+    end
+
+    it 'adds automatic direction to labels, inputs and textareas' do
+      bidifier = Bidify::HtmlStringBidifier.new(with_form_support: true)
+      expected = '<label dir="auto">نام</label><input dir="auto"><textarea dir="auto">سلام</textarea><button>+</button>'
+
+      expect(bidifier.apply(input)).to eq expected
+    end
+
+    it 'respects excluded tags' do
+      bidifier = Bidify::HtmlStringBidifier.new(with_form_support: true, excluding_tags: ['input'])
+
+      expect(bidifier.apply('<input><textarea></textarea>')).to eq '<input><textarea dir="auto"></textarea>'
+    end
+
+    it 'respects only_tags' do
+      bidifier = Bidify::HtmlStringBidifier.new(with_form_support: true, only_tags: ['p'])
+
+      expect(bidifier.apply(input)).to eq input
+    end
+  end
+
   it 'bidifies a table with :with_table_support option' do
     input = <<~HTML
       <table>
