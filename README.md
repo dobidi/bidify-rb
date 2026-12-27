@@ -129,6 +129,11 @@ Available options with their default values are as follows:
 
     Use `true` to add table tags support.
 
+- `with_form_support: false`
+
+    Set to `true` to add `input`, `textarea` and `label` to the bidifiable tags.
+    The usual nesting rules and `excluding_tags` and `only_tags` options still apply.
+
 ## Documentation
 
 - **Implementation guide**: `docs/implementation/guide.md` — Language-agnostic spec
